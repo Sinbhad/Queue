@@ -1,4 +1,4 @@
-import lib.CircularlyLinkedList;
+import lib.RobertCircularlyLinkedList;
 import lib.Node;
 
 import java.util.LinkedList;
@@ -13,7 +13,7 @@ import java.util.LinkedList;
 public class RobertQueue<T> {
     private Person person;
     private int size;
-    private CircularlyLinkedList<Person> people;
+    private RobertCircularlyLinkedList<Person> people;
 
     public void add(T person){
         //people get added to the end of the line

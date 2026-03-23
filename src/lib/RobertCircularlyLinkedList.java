@@ -1,7 +1,7 @@
 package lib;
 
 @SuppressWarnings("ALL")
-public class CircularlyLinkedList<T>{
+public class RobertCircularlyLinkedList<T>{
     Node head;
     Node tail;
 
@@ -33,25 +33,40 @@ public class CircularlyLinkedList<T>{
     }
 
     public void addAtIndex(int index, T value) {
-        Node newNode = new Node(value);
+        int size = getSize();
 
-        for(int i = 0; i < index; i++){
-            newNode = newNode.getNextNode();
+        // 1. Handle index out of bounds or adding to the end
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
 
-        if (head == null) {
-            head = newNode;
-            tail = newNode;
-            newNode.setNextNode(newNode);
-            newNode.setLastNode(newNode);
-        } else {
-            tail.setNextNode(newNode);
-            newNode.setLastNode(tail);
+        // 2. If adding to the end (or list is empty), use the existing add method
+        if (index == size) {
+            add(value);
+            return;
+        }
 
+        Node newNode = new Node(value);
+
+
+        if (index == 0) {
             newNode.setNextNode(head);
+            newNode.setLastNode(tail);
             head.setLastNode(newNode);
+            tail.setNextNode(newNode);
+            head = newNode;
+        } else {
+            Node currentNode = head;
+            for (int i = 0; i < index; i++) {
+                currentNode = currentNode.getNextNode();
+            }
 
-            tail = newNode;
+            Node prevNode = currentNode.getLastNode();
+
+            newNode.setNextNode(currentNode);
+            newNode.setLastNode(prevNode);
+            prevNode.setNextNode(newNode);
+            currentNode.setLastNode(newNode);
         }
     }
 
